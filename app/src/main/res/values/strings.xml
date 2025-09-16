@@ -5,5 +5,5 @@
     <string name="title_notifications">Notifications</string>
 
     <!-- Home -->
-    <string name="welcome_home">Seja bem vindo ao aplicativo </string>
+    <string name="welcome_home">Welcome to app </string>
 </resources>
