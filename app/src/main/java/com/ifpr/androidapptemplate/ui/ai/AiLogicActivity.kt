@@ -16,3 +16,5 @@ class AiLogicActivity : AppCompatActivity() {
         }
     }
 }
+
+//
