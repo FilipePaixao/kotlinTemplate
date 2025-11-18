@@ -75,9 +75,11 @@ class HomeFragment : Fragment() {
                             .inflate(R.layout.item_template, container, false)
 
                         val imageView = itemView.findViewById<ImageView>(R.id.item_image)
-                        val enderecoView = itemView.findViewById<TextView>(R.id.item_endereco)
+                        val nomeView = itemView.findViewById<TextView>(R.id.item_nome)
+                        val quantidadeView = itemView.findViewById<TextView>(R.id.item_quantidade)
 
-                        enderecoView.text = "Endereço: ${item.endereco ?: "Não informado"}"
+                        nomeView.text = "Produto: ${item.nomeProduto ?: "Não informado"}"
+                        quantidadeView.text = "Quantidade: ${item.quantidadeProduto?.toString() ?: "Não informada"}"
 
                         if (!item.imageUrl.isNullOrEmpty()) {
                             Glide.with(container.context).load(item.imageUrl).into(imageView)

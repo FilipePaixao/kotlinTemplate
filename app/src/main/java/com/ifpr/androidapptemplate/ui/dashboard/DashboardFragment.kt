@@ -30,11 +30,13 @@ class DashboardFragment : Fragment() {
     private var _binding: FragmentDashboardBinding? = null
 
     private lateinit var enderecoEditText: EditText
+    private lateinit var produtoDescricaoEditText: EditText
+    private lateinit var produtoNomeEditText: EditText
+    private lateinit var produtoQuantidadeEditText: EditText
     private lateinit var itemImageView: ImageView
     private var imageUri: Uri? = null
 
 
-    //TODO("Declare aqui as outras variaveis do tipo EditText que foram inseridas no layout")
     private lateinit var salvarButton: Button
     private lateinit var selectImageButton: Button
     private lateinit var databaseReference: DatabaseReference
@@ -66,8 +68,9 @@ class DashboardFragment : Fragment() {
         salvarButton = view.findViewById(R.id.salvarItemButton)
         selectImageButton = view.findViewById(R.id.button_select_image)
         enderecoEditText = view.findViewById(R.id.enderecoItemEditText)
-        //TODO("Capture aqui os outro campos que foram inseridos no layout. Por exemplo, ate
-        // o momento so foi capturado o endereco (EditText)")
+        produtoDescricaoEditText = view.findViewById(R.id.produtoDescricaoEditText)
+        produtoNomeEditText = view.findViewById(R.id.produtoNomeEditText)
+        produtoQuantidadeEditText = view.findViewById(R.id.produtoQuantidadeEditText)
 
         auth = FirebaseAuth.getInstance()
 
@@ -95,19 +98,38 @@ class DashboardFragment : Fragment() {
     }
 
     private fun salvarItem() {
-        //TODO("Capture aqui o conteudo que esta nos outros editTexts que foram criados")
         val endereco = enderecoEditText.text.toString().trim()
+        val descricaoProduto = produtoDescricaoEditText.text.toString().trim()
+        val nomeProduto = produtoNomeEditText.text.toString().trim()
+        val quantidadeProdutoTexto = produtoQuantidadeEditText.text.toString().trim()
+        val quantidadeProduto = quantidadeProdutoTexto.toIntOrNull()
 
-        if (endereco.isEmpty() || imageUri == null) {
+        if (endereco.isEmpty()
+            || descricaoProduto.isEmpty()
+            || nomeProduto.isEmpty()
+            || quantidadeProduto == null
+            || quantidadeProduto <= 0
+            || imageUri == null
+        ) {
             Toast.makeText(context, "Por favor, preencha todos os campos", Toast.LENGTH_SHORT)
                 .show()
             return
         }
-        uploadImageToFirestore()
+        uploadImageToFirestore(
+            endereco,
+            descricaoProduto,
+            nomeProduto,
+            quantidadeProduto
+        )
     }
 
 
-    private fun uploadImageToFirestore() {
+    private fun uploadImageToFirestore(
+        endereco: String,
+        descricaoProduto: String,
+        nomeProduto: String,
+        quantidadeProduto: Int
+    ) {
         if (imageUri != null) {
             val inputStream = context?.contentResolver?.openInputStream(imageUri!!)
             val bytes = inputStream?.readBytes()
@@ -115,10 +137,14 @@ class DashboardFragment : Fragment() {
 
             if (bytes != null) {
                 val base64Image = Base64.encodeToString(bytes, Base64.DEFAULT)
-                val endereco = enderecoEditText.text.toString().trim()
-                //TODO("Capture aqui o conteudo que esta nos outros editTexts que foram criados")
 
-                val item = Item(endereco, base64Image)
+                val item = Item(
+                    endereco = endereco,
+                    base64Image = base64Image,
+                    descricaoProduto = descricaoProduto,
+                    nomeProduto = nomeProduto,
+                    quantidadeProduto = quantidadeProduto
+                )
 
                 saveItemIntoDatabase(item)
             }
