@@ -67,7 +67,6 @@ class DashboardFragment : Fragment() {
         itemImageView = view.findViewById(R.id.image_item)
         salvarButton = view.findViewById(R.id.salvarItemButton)
         selectImageButton = view.findViewById(R.id.button_select_image)
-        enderecoEditText = view.findViewById(R.id.enderecoItemEditText)
         produtoDescricaoEditText = view.findViewById(R.id.produtoDescricaoEditText)
         produtoNomeEditText = view.findViewById(R.id.produtoNomeEditText)
         produtoQuantidadeEditText = view.findViewById(R.id.produtoQuantidadeEditText)
