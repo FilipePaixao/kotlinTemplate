@@ -22,17 +22,14 @@ import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.storage.StorageReference
 import com.ifpr.androidapptemplate.R
 import com.ifpr.androidapptemplate.baseclasses.Item
-import com.ifpr.androidapptemplate.databinding.FragmentDashboardBinding
-
 
 class DashboardFragment : Fragment() {
-
-    private var _binding: FragmentDashboardBinding? = null
 
     private lateinit var enderecoEditText: EditText
     private lateinit var produtoDescricaoEditText: EditText
     private lateinit var produtoNomeEditText: EditText
     private lateinit var produtoQuantidadeEditText: EditText
+    private lateinit var produtoValorUnitarioEditText: EditText
     private lateinit var itemImageView: ImageView
     private var imageUri: Uri? = null
 
@@ -46,30 +43,26 @@ class DashboardFragment : Fragment() {
         private const val PICK_IMAGE_REQUEST = 1
     }
 
-    // This property is only valid between onCreateView and
-    // onDestroyView.
-    private val binding get() = _binding!!
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         val dashboardViewModel = ViewModelProvider(this).get(DashboardViewModel::class.java)
 
-        _binding = FragmentDashboardBinding.inflate(inflater, container, false)
-        val root: View = binding.root
-
-        val textView: TextView = binding.textDashboard
+        val view = inflater.inflate(R.layout.fragment_dashboard, container, false)
+        
+        val textView: TextView = view.findViewById(R.id.text_dashboard)
         dashboardViewModel.text.observe(viewLifecycleOwner) {
             textView.text = it
         }
-
-        val view = inflater.inflate(R.layout.fragment_dashboard, container, false)
+        
         itemImageView = view.findViewById(R.id.image_item)
         salvarButton = view.findViewById(R.id.salvarItemButton)
         selectImageButton = view.findViewById(R.id.button_select_image)
+        enderecoEditText = view.findViewById(R.id.enderecoItemEditText)
         produtoDescricaoEditText = view.findViewById(R.id.produtoDescricaoEditText)
         produtoNomeEditText = view.findViewById(R.id.produtoNomeEditText)
         produtoQuantidadeEditText = view.findViewById(R.id.produtoQuantidadeEditText)
+        produtoValorUnitarioEditText = view.findViewById(R.id.produtoValorUnitarioEditText)
 
         auth = FirebaseAuth.getInstance()
 
@@ -86,7 +79,6 @@ class DashboardFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null
     }
 
     private fun openFileChooser() {
@@ -102,6 +94,8 @@ class DashboardFragment : Fragment() {
         val nomeProduto = produtoNomeEditText.text.toString().trim()
         val quantidadeProdutoTexto = produtoQuantidadeEditText.text.toString().trim()
         val quantidadeProduto = quantidadeProdutoTexto.toIntOrNull()
+        val valorUnitarioTexto = produtoValorUnitarioEditText.text.toString().trim()
+        val valorUnitario = valorUnitarioTexto.toDoubleOrNull()
 
         if (endereco.isEmpty()
             || descricaoProduto.isEmpty()
@@ -110,7 +104,7 @@ class DashboardFragment : Fragment() {
             || quantidadeProduto <= 0
             || imageUri == null
         ) {
-            Toast.makeText(context, "Por favor, preencha todos os campos", Toast.LENGTH_SHORT)
+            Toast.makeText(context, "Por favor, preencha todos os campos obrigatórios", Toast.LENGTH_SHORT)
                 .show()
             return
         }
@@ -118,7 +112,8 @@ class DashboardFragment : Fragment() {
             endereco,
             descricaoProduto,
             nomeProduto,
-            quantidadeProduto
+            quantidadeProduto,
+            valorUnitario
         )
     }
 
@@ -127,7 +122,8 @@ class DashboardFragment : Fragment() {
         endereco: String,
         descricaoProduto: String,
         nomeProduto: String,
-        quantidadeProduto: Int
+        quantidadeProduto: Int,
+        valorUnitario: Double?
     ) {
         if (imageUri != null) {
             val inputStream = context?.contentResolver?.openInputStream(imageUri!!)
@@ -142,7 +138,8 @@ class DashboardFragment : Fragment() {
                     base64Image = base64Image,
                     descricaoProduto = descricaoProduto,
                     nomeProduto = nomeProduto,
-                    quantidadeProduto = quantidadeProduto
+                    quantidadeProduto = quantidadeProduto,
+                    valorUnitario = valorUnitario
                 )
 
                 saveItemIntoDatabase(item)

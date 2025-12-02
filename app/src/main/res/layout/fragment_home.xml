@@ -32,6 +32,10 @@
         android:id="@+id/scrollView"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:padding="8dp"
+        android:layout_marginBottom="80dp"
+        android:fillViewport="false"
+        android:scrollbars="vertical"
         app:layout_constraintTop_toBottomOf="@id/text_home"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -41,7 +45,8 @@
             android:id="@+id/itemContainer"
             android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:paddingBottom="16dp" />
     </ScrollView>
 
     <!-- FrameLayout para carregar o AiLogicFragment -->

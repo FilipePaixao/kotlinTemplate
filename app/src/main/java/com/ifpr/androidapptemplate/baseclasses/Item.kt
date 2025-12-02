@@ -6,5 +6,6 @@ data class Item(
     val imageUrl: String? = null,
     var descricaoProduto: String? = null,
     var nomeProduto: String? = null,
-    var quantidadeProduto: Int? = null
+    var quantidadeProduto: Int? = null,
+    var valorUnitario: Double? = null
 )
